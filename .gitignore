@@ -1,0 +1,29 @@
+# Patient data: never commit
+Data/
+data/
+*_Clahe/
+IrisCrop/
+
+# Generated features, weights and outputs
+Iris.csv
+Conjunctiva.csv
+*.h5
+*.keras
+best_model*
+output.jpg
+
+# Python / Jupyter
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

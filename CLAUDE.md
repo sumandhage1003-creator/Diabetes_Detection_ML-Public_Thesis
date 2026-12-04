@@ -6,6 +6,21 @@ from JNMCH: 800 iris images (400/400) and 572
 conjunctiva images (286/286). This is research, not a diagnostic tool: never describe
 results as clinical performance.
 
+## How to talk to the user (every answer)
+
+The user is a beginner. In every chat answer, explain like you would to a kid in school:
+
+1. Start with a short school analogy: classroom, teacher, students, timetable, homework,
+   exams, principal. Use the fixed "school map" in `docs/explain-like-a-kid.md` so the
+   story is the same in every session (model = student, dataset = flashcards, test set =
+   final exam, data leakage = peeking at the answers, plan = lesson plan, ...).
+2. Then give the real technical explanation, defining each new word.
+3. Short sentences. If the analogy stops fitting, say so and explain plainly.
+
+Hooks in `.claude/settings.json` repeat this reminder at session start and on every
+message. Grilling questions and plans follow the same style: each question gets a
+one-line school analogy before the technical detail.
+
 ## Repository map
 
 ```
@@ -25,6 +40,7 @@ code/
   Histogram Equalization.ipynb        Histogram equalization demo on one image
 images/                               Two figures used in the README/thesis
 docs/known-issues.md                  Problems found in the notebooks (read before changes)
+docs/explain-like-a-kid.md            School analogy map used in every explanation
 docs/plans/                           One plan per change (template, status, outcome)
 .claude/                              Claude Code settings, hook and skills
 ```

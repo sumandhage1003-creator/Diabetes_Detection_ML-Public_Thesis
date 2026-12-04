@@ -14,8 +14,11 @@ The user is a beginner. In every chat answer, explain like you would to a kid in
    exams, principal. Use the fixed "school map" in `docs/explain-like-a-kid.md` so the
    story is the same in every session (model = student, dataset = flashcards, test set =
    final exam, data leakage = peeking at the answers, plan = lesson plan, ...).
-2. Then give the real technical explanation, defining each new word.
-3. Short sentences. If the analogy stops fitting, say so and explain plainly.
+2. Right after it, give the same school analogy in Marathi (🏫 मराठी), using the Marathi
+   column of the school map (विद्यार्थी, चित्र-कार्डे, अंतिम परीक्षा, मुख्याध्यापक, ...).
+   Keep technical words such as model, SVM or commit in English inside the Marathi.
+3. Then give the real technical explanation in English, defining each new word.
+4. Short sentences. If the analogy stops fitting, say so and explain plainly.
 
 Hooks in `.claude/settings.json` repeat this reminder at session start and on every
 message. Grilling questions and plans follow the same style: each question gets a

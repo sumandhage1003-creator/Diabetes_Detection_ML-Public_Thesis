@@ -41,6 +41,7 @@ code/
 images/                               Two figures used in the README/thesis
 docs/known-issues.md                  Problems found in the notebooks (read before changes)
 docs/explain-like-a-kid.md            School analogy map used in every explanation
+docs/beginners-guide.md               Beginner's guide: project, Claude, setup, how to use it
 docs/plans/                           One plan per change (template, status, outcome)
 .claude/                              Claude Code settings, hook and skills
 ```

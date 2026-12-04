@@ -402,12 +402,13 @@ output) fills the context window. When it is very full:
 - the `teammate.py` hook warns about the size (at about 100,000 and 150,000 tokens),
 - Claude starts repeating itself, forgetting decisions or making odd mistakes.
 
-**How to restart cleanly:**
+**How to restart cleanly (at about 50–60% context):**
 
 1. Ask Claude to save the work: finish the plan's `Outcome`, then commit.
-2. Ask: "Give me a short summary to paste into a new session."
-3. Type `/clear` (or open a new conversation).
-4. Paste the summary. `CLAUDE.md` and the plans in `docs/plans/` carry the rest.
+2. Type `/handoff`. Claude writes a summary for the next session. Add what the next
+   session is for, e.g. `/handoff fix the random seeds in the iris notebook`.
+3. Copy the handoff. Start a new session in this project (`/clear`, or a new conversation).
+4. Paste the handoff. `CLAUDE.md` and the plans in `docs/plans/` carry the rest.
 
 `/compact` is a middle option: you keep working in the same session, with old messages
 replaced by a summary. `claude --continue` or `/resume` reopens an earlier session.

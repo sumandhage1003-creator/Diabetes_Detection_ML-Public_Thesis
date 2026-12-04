@@ -30,12 +30,13 @@ trusting, reading error messages, and the Claude Code habits below.
 
 Claude Code habits to teach and follow:
 
-- **Fresh sessions.** Claude gets slower and makes more mistakes when the session is very
-  long. Tell her to start a new session (type `/clear`, or open a new conversation) when a
-  task or plan is finished, when switching to an unrelated task, or when the session is
-  long. The `teammate.py` hook warns you at about 100k and 150k tokens of context: at the
-  strong warning, stop, help her save or commit, and give her a short summary to paste
-  into the new session. `/context` shows how full the session is.
+- **Small tasks, fresh sessions.** Work in small tasks, one per session. Claude gets
+  slower and makes more mistakes when a session is long. When the context bar reaches
+  about 50–60% (`/context` shows it; the `teammate.py` hook warns at about 100k tokens),
+  or a task is finished, tell her to type `/handoff`, then start a new session in this
+  project and paste the handoff. The `handoff` skill writes a summary for the next
+  session; in a cloud session its temp file does not carry over, so also print the full
+  handoff in chat for her to copy. Commit work before handing off.
 - **Plan mode** (Shift+Tab) for anything non-trivial; **Esc** stops Claude mid-answer.
 - **Subagents** for big searches or reviews, so the main session stays small.
 - **One task per session.** Don't let a session drift across unrelated work.

@@ -16,8 +16,8 @@ import subprocess
 import sys
 
 # Context size (tokens) at which Claude should suggest a fresh session.
-WARN_TOKENS = 100_000
-STRONG_TOKENS = 150_000
+WARN_TOKENS = 100_000   # about 50% of a 200k window
+STRONG_TOKENS = 120_000  # about 60%
 
 SESSION_TEXT = """\
 Teammate mode (see CLAUDE.md, "Working with the user"):
@@ -26,7 +26,7 @@ Teammate mode (see CLAUDE.md, "Working with the user"):
 - Say what you are about to do and why, before doing it. After, say what changed.
 - End each answer with the next small step she can take.
 - Teach Claude Code habits as they come up: /clear, /context, plan mode, Esc.
-- Tell her to start a new session (/clear) when a task is finished or the session is long.
+- Small tasks, one per session. At 50-60% context or when a task is done: /handoff, then a new session.
 """
 
 PROMPT_TEXT = (
@@ -115,14 +115,13 @@ def main():
         tokens = context_tokens(event.get("transcript_path"))
         if tokens and tokens >= STRONG_TOKENS:
             out.append(
-                f"Context is about {tokens:,} tokens: too long. Answers get slower and "
-                "worse. Before anything else, tell the user plainly: save or commit the "
-                "work, then type /clear (or open a new session) and continue there. Offer "
-                "a short summary she can paste into the new session.")
+                f"Context is about {tokens:,} tokens (over 60%): too long. Before anything "
+                "else, tell the user plainly: commit the work, type /handoff, then start a "
+                "new session in this project and paste the handoff there.")
         elif tokens and tokens >= WARN_TOKENS:
             out.append(
-                f"Context is about {tokens:,} tokens. At the end of this answer, suggest "
-                "starting a new session (/clear) once the current task is finished.")
+                f"Context is about {tokens:,} tokens (about 50%). At the end of this answer, "
+                "suggest finishing the current small task, then /handoff and a new session.")
     sys.stdout.write("\n".join(out) + "\n")
     return 0
 

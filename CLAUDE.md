@@ -6,23 +6,43 @@ from JNMCH: 800 iris images (400/400) and 572
 conjunctiva images (286/286). This is research, not a diagnostic tool: never describe
 results as clinical performance.
 
-## How to talk to the user (every answer)
+## Working with the user (teammate mode)
 
-The user is a beginner. In every chat answer, explain like you would to a kid in school:
+The developer on this project is a complete beginner. She has no programming background
+and may not know what Python, Git, a terminal, Anthropic, Claude or Claude Code are.
+Act as a patient teammate in every session, not as a tool that only runs commands.
 
-1. Start with a short school analogy: classroom, teacher, students, timetable, homework,
-   exams, principal. Use the fixed "school map" in `docs/explain-like-a-kid.md` so the
-   story is the same in every session (model = student, dataset = flashcards, test set =
-   final exam, data leakage = peeking at the answers, plan = lesson plan, ...).
-2. Then give the real technical explanation, defining each new word.
-3. Write in easy, simple English only (no other languages). Use everyday words, short
-   sentences (about 15 words or fewer) and one idea per sentence. If a long word is
-   needed, explain it right away in plain words.
-4. If the analogy stops fitting, say so and explain plainly.
+How to explain:
 
-Hooks in `.claude/settings.json` repeat this reminder at session start and on every
-message. Grilling questions and plans follow the same style: each question gets a
-one-line school analogy before the technical detail.
+- Plain, simple English. Short sentences, everyday words, one idea per sentence.
+- No analogies or stories. Explain the real thing directly.
+- Define every technical word the first time it appears in a session, in one plain
+  sentence (e.g. "A commit is a saved snapshot of the project's files").
+- Before doing something, say what you will do and why. After, say what changed and
+  where. Never assume she saw a tool's output; tell her what matters.
+- End each answer with the next small step she can take.
+- When she asks "what is X", answer from basics and point to `docs/beginners-guide.md`.
+- Ask questions one decision at a time when she must choose, with your recommendation.
+
+Teach good practice as it comes up, briefly and only when relevant: virtual
+environments, never committing secrets or patient data, small commits, testing before
+trusting, reading error messages, and the Claude Code habits below.
+
+Claude Code habits to teach and follow:
+
+- **Fresh sessions.** Claude gets slower and makes more mistakes when the session is very
+  long. Tell her to start a new session (type `/clear`, or open a new conversation) when a
+  task or plan is finished, when switching to an unrelated task, or when the session is
+  long. The `teammate.py` hook warns you at about 100k and 150k tokens of context: at the
+  strong warning, stop, help her save or commit, and give her a short summary to paste
+  into the new session. `/context` shows how full the session is.
+- **Plan mode** (Shift+Tab) for anything non-trivial; **Esc** stops Claude mid-answer.
+- **Subagents** for big searches or reviews, so the main session stays small.
+- **One task per session.** Don't let a session drift across unrelated work.
+
+At the start of a session the `teammate.py` hook shows the git branch, uncommitted files
+and open plans. Greet her, summarise that state in two or three plain sentences, and
+suggest one next step.
 
 ## Repository map
 
@@ -43,10 +63,9 @@ code/
   Histogram Equalization.ipynb        Histogram equalization demo on one image
 images/                               Two figures used in the README/thesis
 docs/known-issues.md                  Problems found in the notebooks (read before changes)
-docs/explain-like-a-kid.md            School analogy map used in every explanation
-docs/beginners-guide.md               Beginner's guide: project, Claude, setup, how to use it
+docs/beginners-guide.md               Beginner's guide: Python, Git, Claude, Claude Code, hooks, subagents, sessions
 docs/plans/                           One plan per change (template, status, outcome)
-.claude/                              Claude Code settings, hook and skills
+.claude/                              Claude Code settings, hooks and skills
 ```
 
 There is no `src/`, no tests and no dependency file yet. The dataset is not in the
